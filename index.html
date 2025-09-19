@@ -1,0 +1,105 @@
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+  <meta charset="UTF-8" /> 
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/> 
+  <title>Space Snack Shelf</title> 
+  <style> 
+    .highlight { 
+      background: gold; 
+      border: 2px solid black; 
+      font-size: 1.5em; 
+    } 
+  
+    .snack { 
+      padding: .4rem .6rem; 
+      margin: .25rem 0; 
+      list-style: "🛰️ "; 
+    } 
+  </style> 
+</head> 
+<body> 
+  <h1 id="pageTitle">Space Snack Shelf</h1> 
+  
+  <div class="toolbar"> 
+    <button id="featureBtn">Feature First Snack</button> 
+    <button id="clearBtn">Clear Highlights</button> 
+  </div> 
+  
+  <ul id="snackList"> 
+    <li class="snack">Moon Pie</li> 
+    <li class="snack">Meteor Chips</li> 
+    <li class="snack">Comet Gummies</li> 
+  </ul> 
+  
+  <form id="snackForm" action="#"> 
+    <input type="text" name="snackName" placeholder="Snack name" required> 
+  
+    <select name="snackEmoji"> 
+      <option value="">--Choose Emoji--</option> 
+      <option value="🍪">Cookie</option> 
+      <option value="🍫">Chocolate</option> 
+      <option value="🍩">Donut</option> 
+      <option value="🍬">Candy</option> 
+      <option value="🍿">Popcorn</option> 
+    </select> 
+  
+    <button type="submit">Add Snack</button> 
+  
+    <label> 
+      <input type="checkbox" name="addToTop"> 
+      Add to top (prepend) 
+    </label> 
+  </form> 
+  
+  <script>
+   const pgTitle = document.getElementById("pageTitle")
+   pgTitle.style.color = "darkblue";
+   pgTitle.style.letterSpacing = "3px";
+
+   const button = document.querySelector("#featureBtn")
+   button.addEventListener("click", function(event){
+    const ftSnack = document.querySelector(".snack")
+    ftSnack.classList.add("highlight");
+    ftSnack.style.textTransform = "uppercase";
+    ftSnack.style.backgroundColor = "lightyellow";
+   })
+
+    const clearButton = document.querySelector("#clearBtn")
+    clearButton.addEventListener("click", function(event){
+    const snacks = document.querySelectorAll(".highlight")
+
+    
+    snacks[0].classList.remove("highlight");
+    snacks[1].classList.remove(".highlight");
+    snacks[2].classList.remove(".highlight");
+   })
+
+   const form = document.getElementById("snackForm")
+   form.addEventListener("submit", (e) =>{
+    e.preventDefault();
+    const sf = new FormData(form);
+    console.log(sf.get("snackName", "snackEmoji", "addToTop"));
+    let snackName, snackEmoji, addToTop = sf.get("snackName", "snackEmoji", "addToTop");
+    //if("addToTop" == "checked"){
+    //    if("snackEmoji" == ""){
+    //        prepend(addItem)
+    //    }else{
+    //        prepend("snackEmoji", "snackName")
+    //    }
+    //    }else{
+    //        if("snackEmoji" == ""){
+    //            append("snackName")
+    //        }else{
+    //            append("snakEmoji", "snackName")
+    //        }
+    //    }
+    })
+
+    // Students: Write your JavaScript here. 
+    // Must use: 
+    // - prepend / append 
+    // - FormData.get to retrieve form values 
+  </script>
+</body> 
+</html> 
